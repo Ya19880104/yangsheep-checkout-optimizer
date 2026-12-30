@@ -4,8 +4,8 @@
 
 ## 版本資訊
 
-**當前版本**：1.8.0
-**最後更新**：2026-10-29
+**當前版本**：1.8.1
+**最後更新**：2026-12-30
 **開發者**：羊羊數位科技有限公司
 **網站**：https://yangsheep.com.tw
 
@@ -258,6 +258,15 @@ if ( ! preg_match( '/^09\d{8}$/', $phone_numeric ) ) {
 ## 版本紀錄
 
 格式基於 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.0.0/)，版本號遵循 [Semantic Versioning](https://semver.org/lang/zh-TW/)。
+
+### v1.8.1 (2026-12-30)
+
+- 內附的 YS Plugin Hub Client 從 2.0.5 更新到 2.0.12：
+  - 後台左側選單「電商工具箱」改名為「YS 工具箱」，位置、圖示與底下各頁的網址不變。
+  - 在外掛市集安裝或更新外掛時，只接受 yangsheep.com.tw 與它的子網域提供的 https 安裝檔。
+  - 在外掛市集更新失敗、或更新後沒有重新啟用成功時，會顯示失敗與原因；以前更新後沒有重新啟用成功也顯示成功。
+  - 外掛市集的操作改走 WordPress REST API（`ys-hub-client/v1`），不再使用 admin-ajax。
+- 結帳頁、我的帳號、訂單頁與設定沒有改變。
 
 ### v1.8.0 (2026-10-29)
 

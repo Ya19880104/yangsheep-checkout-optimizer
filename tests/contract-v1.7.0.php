@@ -120,13 +120,13 @@ check(
     'coupon AJAX writes once to the enhanced notice host instead of every page wrapper'
 );
 check(
-    str_contains($bootstrap, 'Version:           1.8.0')
-    && str_contains($bootstrap, "YANGSHEEP_CHECKOUT_OPTIMIZATION_VERSION', '1.8.0'")
-    && str_contains($checkoutJs, "__ysCheckoutOptimizerBuild = '1.8.0'")
-    && str_contains($readme, '**當前版本**：1.8.0')
-    && str_contains($readme, '### v1.8.0 (2026-10-29)')
-    && str_contains($readme, '**最後更新**：2026-10-29'),
-    'v1.8.0 candidate version markers stay synchronized'
+    str_contains($bootstrap, 'Version:           1.8.1')
+    && str_contains($bootstrap, "YANGSHEEP_CHECKOUT_OPTIMIZATION_VERSION', '1.8.1'")
+    && str_contains($checkoutJs, "__ysCheckoutOptimizerBuild = '1.8.1'")
+    && str_contains($readme, '**當前版本**：1.8.1')
+    && str_contains($readme, '### v1.8.1 (2026-12-30)')
+    && str_contains($readme, '**最後更新**：2026-12-30'),
+    'v1.8.1 version markers stay synchronized'
 );
 // v1.7.8 電商工具箱命名（開發準則 §4）：Hub Client 2.0.4 中央統一為「電商工具箱」
 // （dashicons-store / 位置 56，與外掛自建一致）；外掛端另備 label 校正，
@@ -135,11 +135,11 @@ $hubClientSrc = source($root . '/vendor/yangsheep/ys-plugin-hub-client/src/YSPlu
 $hubClientLoader = source($root . '/vendor/yangsheep/ys-plugin-hub-client/ys-plugin-hub-client.php');
 check(
     !str_contains($hubClientSrc, "'YS Plugin'")
-    && str_contains($hubClientSrc, '電商工具箱')
+    && str_contains($hubClientSrc, 'YS 工具箱')
     && str_contains($hubClientSrc, 'dashicons-store')
-    && str_contains($hubClientLoader, "YS_HUB_CLIENT_VERSION', '2.0.5'")
+    && str_contains($hubClientLoader, "YS_HUB_CLIENT_VERSION', '2.0.12'")
     && !str_contains($hubClientLoader, 'FeaturesUtil::declare_compatibility'),
-    'vendored hub client 2.0.5 registers ys-toolbox without claiming host HPOS compatibility'
+    'vendored hub client 2.0.12 registers ys-toolbox without claiming host HPOS compatibility'
 );
 check(
     str_contains($settings, "\$menu[ \$menu_key ][0] = __( '電商工具箱', 'yangsheep-checkout-optimization' )")

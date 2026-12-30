@@ -29,11 +29,11 @@ ys_checkout_hpos_assert(
 );
 
 ys_checkout_hpos_assert(
-    str_contains($loader, 'Version:     2.0.5')
-        && str_contains($loader, "YS_HUB_CLIENT_VERSION', '2.0.5'")
+    str_contains($loader, 'Version:     2.0.12')
+        && str_contains($loader, "YS_HUB_CLIENT_VERSION', '2.0.12'")
         && !str_contains($loader, 'FeaturesUtil::declare_compatibility')
         && !str_contains($loader, "'custom_order_tables'"),
-    'vendored Hub 2.0.5 does not claim host HPOS compatibility',
+    'vendored Hub 2.0.12 does not claim host HPOS compatibility',
     $failed
 );
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Verify HPOS declaration ownership after the Hub Client 2.0.5 cohort update.
+ * Verify HPOS declaration ownership after the Hub Client 2.0.12 cohort update.
  *
  * Usage:
  *   wp eval-file /tmp/dev-checkout-hpos-cohort.php
@@ -39,7 +39,7 @@ $hosts       = array(
 	'ys-webp-tools/ys-webp-tools.php'                                   => '1.2.3',
 );
 
-$check( 'loaded Hub Client is 2.0.5', defined( 'YS_HUB_CLIENT_VERSION' ) && '2.0.5' === YS_HUB_CLIENT_VERSION );
+$check( 'loaded Hub Client is 2.0.12', defined( 'YS_HUB_CLIENT_VERSION' ) && '2.0.12' === YS_HUB_CLIENT_VERSION );
 $check( 'vendored Hub path is not a registered plugin ID', false === $plugin_util->get_wp_plugin_id( YS_HUB_CLIENT_FILE ) );
 $check( 'HPOS remains enabled', OrderUtil::custom_orders_table_usage_is_enabled() );
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared 電商工具箱 menu normalization.
+ * Shared YS 工具箱 menu normalization.
  *
  * @package YangSheep\PluginHubClient\Admin
  */
@@ -74,8 +74,9 @@ final class YSToolboxMenuNormalizer {
             return;
         }
 
-        $entry[0] = esc_html__( '電商工具箱', 'ys-plugin-hub-client' );
-        $entry[3] = esc_html__( '電商工具箱', 'ys-plugin-hub-client' );
+        // 2.0.9：頂層名稱「YS 工具箱」；圖示與位置照 2.0.7。市集頁本身的標題「YS 外掛市集」在子選單那一列，這裡不碰。
+        $entry[0] = esc_html__( 'YS 工具箱', 'ys-plugin-hub-client' );
+        $entry[3] = esc_html__( 'YS 工具箱', 'ys-plugin-hub-client' );
         $entry[6] = 'dashicons-store';
 
         unset( $menu[ $source_key ] );
@@ -97,8 +98,7 @@ final class YSToolboxMenuNormalizer {
     private static function normalize_submenu(): void {
         global $menu, $submenu;
 
-        // 父選單不存在（例如市集停用、或本請求沒有任何 client 註冊成功）時
-        // 不得建立孤兒 submenu，也不註冊無父頁的 page hook。
+        // 父選單不存在時，不建立孤兒 submenu 或無父頁的 page hook。
         $parent_exists = false;
         if ( is_array( $menu ) ) {
             foreach ( $menu as $item ) {
@@ -141,7 +141,8 @@ final class YSToolboxMenuNormalizer {
         }
 
         if ( null === $system_entry && class_exists( YSPluginHubClient::class ) ) {
-            add_submenu_page(
+            $before_count = count( $submenu[ self::PARENT_SLUG ] );
+            $hook_suffix  = add_submenu_page(
                 self::PARENT_SLUG,
                 esc_html__( '系統資訊', 'ys-plugin-hub-client' ),
                 esc_html__( '系統資訊', 'ys-plugin-hub-client' ),
@@ -150,7 +151,14 @@ final class YSToolboxMenuNormalizer {
                 array( YSPluginHubClient::instance(), 'render_logs_page' )
             );
 
-            $system_entry = array_pop( $submenu[ self::PARENT_SLUG ] );
+            if ( false !== $hook_suffix && count( $submenu[ self::PARENT_SLUG ] ) > $before_count ) {
+                $candidate = array_pop( $submenu[ self::PARENT_SLUG ] );
+                if ( is_array( $candidate ) && self::SYSTEM_SLUG === (string) ( $candidate[2] ?? '' ) ) {
+                    $system_entry = $candidate;
+                } elseif ( is_array( $candidate ) ) {
+                    $items[] = $candidate;
+                }
+            }
         }
 
         if ( null === $contact_entry ) {
